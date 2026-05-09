@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHIVA | PREMIUM </title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-p: #9d4edd;
+            --deep-v: #04010a;
+            --glass: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            touch-action: manipulation;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deep-v);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* GFX Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+            z-index: 1001;
+        }
+
+        /* The Scratch GFX Effect */
+        .scratch-gfx {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-p);
+            clip-path: polygon(10% 0, 15% 100%, 20% 0, 35% 100%, 45% 0, 65% 100%, 75% 0, 90% 100%);
+            filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scratch-anim-1 { animation: strike 0.4s ease-in forwards; top: 20%; left: 10%; }
+        .scratch-anim-2 { animation: strike 0.4s 0.3s ease-in forwards; top: 40%; right: 10%; transform: rotate(180deg); }
+
+        @keyframes strike {
+            0% { opacity: 0; transform: scale(0.2) rotate(-20deg); }
+            50% { opacity: 1; filter: blur(2px); }
+            100% { opacity: 0; transform: scale(1.5) rotate(10deg); }
+        }
+
+        /* Reveal Animation */
+        .reveal-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, var(--primary-p) 0%, transparent 70%);
+            opacity: 0;
+            animation: flash 0.8s 0.6s ease-out forwards;
+        }
+
+        @keyframes flash {
+            0% { opacity: 0; transform: scale(0); }
+            50% { opacity: 0.5; }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        /* Main Interface (Centered & Professional) */
+        #interface {
+            position: relative;
+            z-index: 100;
+            width: 88%;
+            max-width: 360px;
+            background: linear-gradient(165deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 35px;
+            padding: 40px 24px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        #interface.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 0 30px var(--primary-p);
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .node {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 14px 5px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .ios-btn {
+            width: 100%;
+            padding: 20px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(180deg, #9d4edd 0%, #5a189a 100%);
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(90, 24, 154, 0.4), inset 0 1px 2px rgba(255,255,255,0.6);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen with Scratch GFX -->
+    <div id="loader">
+        <div class="reveal-bg"></div>
+        <div class="scratch-gfx scratch-anim-1"></div>
+        <div class="scratch-gfx scratch-anim-2"></div>
+        <div class="loader-content">
+            <h2 style="font-family:'Syncopate'; font-size:0.8rem; letter-spacing:5px;">DHIVA PREMIUM PANEL</h2>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="interface">
+        <img src="320354.png" alt="Logo" class="logo">
+        <h1 style="font-family:'Syncopate'; font-size:1.1rem; letter-spacing:4px; margin:0;">DHIVA PREMIUM </h1>
+        <p style="font-size:0.6rem; color:var(--primary-p); letter-spacing:2px; margin:5px 0 20px;">DHIVA PREMIUM PANEL</p>
+
+        <div class="feature-grid">
+            <div class="node">Body Headshot</div>
+            <div class="node">Drag Headshot</div>
+            <div class="node">Neck Headshot</div>
+            <div class="node">Magic Bullet</div>
+        </div>
+
+        <button id="dlBtn" class="ios-btn">DOWNLOAD APK</button>
+
+        <!-- NEW BUTTON -->
+        <button id="buyBtn" class="ios-btn" style="margin-top:10px; background: linear-gradient(180deg, #00c853 0%, #009624 100%);">
+            BUY LICENSE KEY
+        </button>
+
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('interface').classList.add('active');
+                }, 500);
+            }, 2500);
+        });
+
+        document.getElementById('dlBtn').addEventListener('click', function() {
+            window.location.href = "https://t.me/+e5LbJjAuwqQ1YmVl";
+        });
+
+        // NEW BUTTON JS
+        document.getElementById('buyBtn').addEventListener('click', function() {
+            window.location.href = "https://wa.me/919514782168?text=Hi%20I%20want%20to%20buy%20license%20key";
+        });
+    </script>
+</body>
+</html>
